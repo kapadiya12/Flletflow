@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Expense List View -->
+    <record id="view_fleetflow_expense_tree" model="ir.ui.view">
+        <field name="name">fleetflow.expense.tree</field>
+        <field name="model">fleetflow.expense</field>
+        <field name="arch" type="xml">
+            <list string="Expenses">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="vehicle_id"/>
+                <field name="trip_id"/>
+                <field name="fuel_liters"/>
+                <field name="fuel_cost" widget="monetary"/>
+                <field name="maintenance_cost" widget="monetary"/>
+                <field name="other_cost" widget="monetary"/>
+                <field name="total_cost" widget="monetary" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Expense Form View -->
+    <record id="view_fleetflow_expense_form" model="ir.ui.view">
+        <field name="name">fleetflow.expense.form</field>
+        <field name="model">fleetflow.expense</field>
+        <field name="arch" type="xml">
+            <form string="Expense">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Reference">
+                            <field name="vehicle_id"/>
+                            <field name="trip_id" domain="[('vehicle_id', '=', vehicle_id)]"/>
+                            <field name="date"/>
+                        </group>
+                        <group string="Cost Breakdown">
+                            <field name="fuel_liters"/>
+                            <field name="fuel_cost" widget="monetary"/>
+                            <field name="maintenance_cost" widget="monetary"/>
+                            <field name="other_cost" widget="monetary"/>
+                            <field name="total_cost" widget="monetary" readonly="1"
+                                   class="fw-bold text-primary"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Expense Search View -->
+    <record id="view_fleetflow_expense_search" model="ir.ui.view">
+        <field name="name">fleetflow.expense.search</field>
+        <field name="model">fleetflow.expense</field>
+        <field name="arch" type="xml">
+            <search string="Search Expenses">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="trip_id"/>
+                <filter string="This Month" name="this_month"
+                        domain="[('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                 ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Vehicle" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Trip" name="group_trip" context="{'group_by': 'trip_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Expense Action -->
+    <record id="action_fleetflow_expense" model="ir.actions.act_window">
+        <field name="name">Expenses</field>
+        <field name="res_model">fleetflow.expense</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetflow_expense_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Track your first expense!</p>
+        </field>
+    </record>
+
+</odoo>

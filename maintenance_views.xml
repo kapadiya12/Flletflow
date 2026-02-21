@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Maintenance List View -->
+    <record id="view_fleetflow_maintenance_tree" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.tree</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Records" decoration-success="status == 'completed'"
+                  decoration-warning="status == 'in_progress'"
+                  decoration-info="status == 'scheduled'"
+                  decoration-muted="status == 'cancelled'">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="service_date"/>
+                <field name="technician"/>
+                <field name="description"/>
+                <field name="cost" widget="monetary"/>
+                <field name="next_service_date"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'completed'"
+                       decoration-warning="status == 'in_progress'"
+                       decoration-info="status == 'scheduled'"
+                       decoration-danger="status == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Maintenance Form View -->
+    <record id="view_fleetflow_maintenance_form" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.form</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Record">
+                <header>
+                    <button name="action_start" string="Start Service"
+                            type="object" class="btn-primary"
+                            invisible="status != 'scheduled'"/>
+                    <button name="action_complete" string="Mark Completed"
+                            type="object" class="btn-success"
+                            invisible="status != 'in_progress'"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-danger"
+                            invisible="status in ('completed', 'cancelled')"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="scheduled,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Service Details">
+                            <field name="vehicle_id"/>
+                            <field name="service_date"/>
+                            <field name="technician"/>
+                            <field name="cost" widget="monetary"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="next_service_date"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Maintenance Search View -->
+    <record id="view_fleetflow_maintenance_search" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.search</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="technician"/>
+                <filter string="Scheduled" name="scheduled" domain="[('status','=','scheduled')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('status','=','in_progress')]"/>
+                <filter string="Completed" name="completed" domain="[('status','=','completed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="Vehicle" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Maintenance Action -->
+    <record id="action_fleetflow_maintenance" model="ir.actions.act_window">
+        <field name="name">Maintenance</field>
+        <field name="res_model">fleetflow.maintenance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetflow_maintenance_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Log your first maintenance record!</p>
+        </field>
+    </record>
+
+</odoo>

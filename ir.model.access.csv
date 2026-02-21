@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleetflow_vehicle_manager,fleetflow.vehicle fleet manager,model_fleetflow_vehicle,base.group_user,1,1,1,1
+access_fleetflow_driver_manager,fleetflow.driver fleet manager,model_fleetflow_driver,base.group_user,1,1,1,1
+access_fleetflow_trip_manager,fleetflow.trip fleet manager,model_fleetflow_trip,base.group_user,1,1,1,1
+access_fleetflow_maintenance_manager,fleetflow.maintenance fleet manager,model_fleetflow_maintenance,base.group_user,1,1,1,1
+access_fleetflow_expense_manager,fleetflow.expense fleet manager,model_fleetflow_expense,base.group_user,1,1,1,1

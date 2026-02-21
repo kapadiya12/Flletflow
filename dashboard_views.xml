@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboard Kanban View -->
+    <record id="view_fleetflow_dashboard" model="ir.ui.view">
+        <field name="name">fleetflow.dashboard</field>
+        <field name="model">fleetflow.vehicle</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" create="false">
+                <field name="name"/>
+                <field name="status"/>
+                <field name="total_trips"/>
+                <field name="total_revenue"/>
+                <field name="total_expense"/>
+                <field name="vehicle_roi"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_card">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <b><field name="name"/></b>
+                                    <field name="status" widget="badge"
+                                           decoration-success="status == 'available'"
+                                           decoration-warning="status == 'maintenance'"
+                                           decoration-info="status == 'on_trip'"
+                                           decoration-danger="status == 'retired'"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="text-muted">Trips</span>
+                                        <h4><field name="total_trips"/></h4>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-muted">ROI</span>
+                                        <h4><field name="vehicle_roi"/>%</h4>
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-6">
+                                        <span class="text-muted">Revenue</span>
+                                        <div><field name="total_revenue" widget="monetary"/></div>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-muted">Expense</span>
+                                        <div><field name="total_expense" widget="monetary"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Dashboard Action -->
+    <record id="action_fleetflow_dashboard" model="ir.actions.act_window">
+        <field name="name">Fleet Dashboard</field>
+        <field name="res_model">fleetflow.vehicle</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="view_id" ref="view_fleetflow_dashboard"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Welcome to FleetFlow Dashboard!
+            </p>
+            <p>Add vehicles to see your fleet analytics here.</p>
+        </field>
+    </record>
+
+    <!-- Analytics Report Action (pivot/graph) -->
+    <record id="view_fleetflow_vehicle_pivot" model="ir.ui.view">
+        <field name="name">fleetflow.vehicle.pivot</field>
+        <field name="model">fleetflow.vehicle</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicle Analytics">
+                <field name="status" type="row"/>
+                <field name="total_trips" type="measure"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="total_expense" type="measure"/>
+                <field name="vehicle_roi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetflow_vehicle_graph" model="ir.ui.view">
+        <field name="name">fleetflow.vehicle.graph</field>
+        <field name="model">fleetflow.vehicle</field>
+        <field name="arch" type="xml">
+            <graph string="Vehicle Revenue vs Expense" type="bar">
+                <field name="name" type="row"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="total_expense" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Trip Analytics -->
+    <record id="view_fleetflow_trip_pivot" model="ir.ui.view">
+        <field name="name">fleetflow.trip.pivot</field>
+        <field name="model">fleetflow.trip</field>
+        <field name="arch" type="xml">
+            <pivot string="Trip Analytics">
+                <field name="status" type="row"/>
+                <field name="vehicle_id" type="col"/>
+                <field name="revenue" type="measure"/>
+                <field name="distance_km" type="measure"/>
+                <field name="total_expense" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetflow_trip_graph" model="ir.ui.view">
+        <field name="name">fleetflow.trip.graph</field>
+        <field name="model">fleetflow.trip</field>
+        <field name="arch" type="xml">
+            <graph string="Trip Revenue" type="bar">
+                <field name="vehicle_id" type="row"/>
+                <field name="revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Report Actions -->
+    <record id="action_fleetflow_vehicle_report" model="ir.actions.act_window">
+        <field name="name">Vehicle Analytics</field>
+        <field name="res_model">fleetflow.vehicle</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="action_fleetflow_trip_report" model="ir.actions.act_window">
+        <field name="name">Trip Analytics</field>
+        <field name="res_model">fleetflow.trip</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_fleetflow_trip" model="ir.sequence">
+            <field name="name">FleetFlow Trip Sequence</field>
+            <field name="code">fleetflow.trip</field>
+            <field name="prefix">TRIP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_fleetflow_maintenance" model="ir.sequence">
+            <field name="name">FleetFlow Maintenance Sequence</field>
+            <field name="code">fleetflow.maintenance</field>
+            <field name="prefix">MNT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_fleetflow_expense" model="ir.sequence">
+            <field name="name">FleetFlow Expense Sequence</field>
+            <field name="code">fleetflow.expense</field>
+            <field name="prefix">EXP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_fleetflow_root"
+              name="FleetFlow"
+              sequence="50"
+              web_icon="fleetflow,static/description/icon.png"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_fleetflow_dashboard"
+              name="Dashboard"
+              parent="menu_fleetflow_root"
+              action="action_fleetflow_dashboard"
+              sequence="1"/>
+
+    <!-- Operations Menu -->
+    <menuitem id="menu_fleetflow_operations"
+              name="Operations"
+              parent="menu_fleetflow_root"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetflow_trips"
+              name="Trips"
+              parent="menu_fleetflow_operations"
+              action="action_fleetflow_trip"
+              sequence="1"/>
+
+    <menuitem id="menu_fleetflow_maintenance"
+              name="Maintenance"
+              parent="menu_fleetflow_operations"
+              action="action_fleetflow_maintenance"
+              sequence="2"/>
+
+    <menuitem id="menu_fleetflow_expenses"
+              name="Expenses"
+              parent="menu_fleetflow_operations"
+              action="action_fleetflow_expense"
+              sequence="3"/>
+
+    <!-- Fleet Menu -->
+    <menuitem id="menu_fleetflow_fleet"
+              name="Fleet"
+              parent="menu_fleetflow_root"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetflow_vehicles"
+              name="Vehicles"
+              parent="menu_fleetflow_fleet"
+              action="action_fleetflow_vehicle"
+              sequence="1"/>
+
+    <menuitem id="menu_fleetflow_drivers"
+              name="Drivers"
+              parent="menu_fleetflow_fleet"
+              action="action_fleetflow_driver"
+              sequence="2"/>
+
+    <!-- Reports Menu -->
+    <menuitem id="menu_fleetflow_reports"
+              name="Reports"
+              parent="menu_fleetflow_root"
+              sequence="30"/>
+
+    <menuitem id="menu_fleetflow_vehicle_report"
+              name="Vehicle Analytics"
+              parent="menu_fleetflow_reports"
+              action="action_fleetflow_vehicle_report"
+              sequence="1"/>
+
+    <menuitem id="menu_fleetflow_trip_report"
+              name="Trip Analytics"
+              parent="menu_fleetflow_reports"
+              action="action_fleetflow_trip_report"
+              sequence="2"/>
+
+</odoo>
